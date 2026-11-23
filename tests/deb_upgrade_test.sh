@@ -13,7 +13,7 @@
 # - the old set installs; one apt-get install of the new packages upgrades it without a
 #   file clash ("trying to overwrite") and leaves dpkg consistent;
 # - the sound packages now come from tlania-sounds-es-mx at the new version, own the same
-#   file list as before, and Asterisk (default language es) indexes every prompt in GSM,
+#   prompt paths as before, and Asterisk (default language es) indexes every prompt in GSM,
 #   u-law, a-law and G.722;
 # - removing extra-es and purging core-es removes their prompts and keeps tlania-asterisk.
 set -uo pipefail
@@ -43,7 +43,9 @@ else
 fi
 oldv=$(ver $core)
 [ "$(src $core)" = tlania-asterisk ] && ok "old $core comes from tlania-asterisk $oldv" || bad "old $core source: $(src $core)"
-for p in $core $extra; do dpkg -L $p | sort > "$log/$p.before"; done
+# the prompt paths (the docs differ: the old packages carried Asterisk's ChangeLog)
+prompts() { dpkg -L "$1" | grep '^/var/lib/asterisk/sounds/es/' | sort; }
+for p in $core $extra; do prompts $p > "$log/$p.before"; done
 
 # 2. the upgrade: the new sound packages (and tlania-asterisk >= 24.0.0-7 when given) in one step
 newset="$(deb "$new" $core all) $(deb "$new" $extra all)"
@@ -63,8 +65,8 @@ newv=$(dpkg-deb -f "$(deb "$new" $core all)" Version)
 for p in $core $extra; do
     [ "$(ver $p)" = "$newv" ] && ok "$p upgraded $oldv -> $newv" || bad "$p version $(ver $p), expected $newv"
     [ "$(src $p)" = tlania-sounds-es-mx ] && ok "$p now from tlania-sounds-es-mx" || bad "$p source: $(src $p)"
-    dpkg -L $p | sort > "$log/$p.after"
-    diff -q "$log/$p.before" "$log/$p.after" >/dev/null && ok "$p owns the same $(wc -l < "$log/$p.after") paths as before" \
+    prompts $p > "$log/$p.after"
+    diff -q "$log/$p.before" "$log/$p.after" >/dev/null && ok "$p owns the same $(wc -l < "$log/$p.after") prompt paths as before" \
         || bad "$p file list changed: $(diff "$log/$p.before" "$log/$p.after" | head -4 | xargs)"
 done
 if [ -n "$ast" ]; then
