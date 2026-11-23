@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+# tlania-sounds-es-mx: the es-MX voice prompts of Tania (APBX voice set) for Asterisk 24.
+# Format 3.0 (quilt), D41: the orig tarballs are the eight APBX tarballs, byte for byte
+# (sources/get-orig.sh). The core set in GSM is the main tarball, unpacked at the top of the
+# source tree; the other seven are the components core-<F> and extra-<F>. Runs without network.
+
+SOUNDS := /var/lib/asterisk/sounds/es
+# formats packaged (APBX also publishes wav and sln16, left out)
+FORMATS := gsm ulaw alaw g722
+COMPONENTS := $(addprefix core-,$(filter-out gsm,$(FORMATS))) $(addprefix extra-,$(FORMATS))
+CORE := debian/tlania-asterisk-sounds-core-es$(SOUNDS)
+EXTRA := debian/tlania-asterisk-sounds-extra-es$(SOUNDS)
+
+%:
+	dh $@
+
+override_dh_install:
+	@test -f vm-intro.gsm || { echo "no core GSM prompts at the top of the tree: build the tree with sources/get-orig.sh" >&2; exit 1; }
+	install -d $(CORE) $(EXTRA)
+	# core: the main tarball (every top-level entry but debian/ and the components) plus core-<F>
+	for e in *; do \
+	    case " debian $(COMPONENTS) " in *" $$e "*) ;; *) cp -a "$$e" $(CORE)/ ;; esac; \
+	done
+	for c in $(filter core-%,$(COMPONENTS)); do cp -a $$c/. $(CORE)/; done
+	for c in $(filter extra-%,$(COMPONENTS)); do cp -a $$c/. $(EXTRA)/; done
+	for x in $(FORMATS); do \
+	    test -f $(CORE)/vm-intro.$$x && test -f $(EXTRA)/1-yes-2-no.$$x || { echo "missing $$x prompts" >&2; exit 1; }; \
+	done
+	# the tarballs ship the prompts 0644 already; normalise in case one changes
+	find debian/tlania-asterisk-sounds-core-es debian/tlania-asterisk-sounds-extra-es \
+	    -type f -exec chmod 0644 {} + -o -type d -exec chmod 0755 {} +

@@ -1,0 +1,17 @@
+tlania-sounds-es-mx
+Copyright (C) 2026 Evert Daniel Romero Garrido (packaging for the Tlania distribution)
+
+This repository contains the Debian packaging of the Spanish (Mexico) voice prompts of
+Tania, the Tlania VTuber mascot, for Asterisk 24 (APBX voice set 1.0.0), for Tlania
+(Debian 13), a PBX distribution derived from Issabel (Copyright (C) Issabel Foundation and
+contributors), which is derived from Elastix (Copyright (C) PaloSanto Solutions S.A.).
+
+Packaged content (not stored in this repository; release assets of this repository,
+verified by SHA-256 and kept as the orig tarballs of the Debian source package):
+- APBX voice set 1.0.0, core and extra, GSM, G.711 u-law, G.711 a-law and G.722:
+  speech generated with ElevenLabs from the project's own voice; texts adapted from the
+  Asterisk prompt texts (Sangoma Technologies), CC-BY-SA-3.0. Tones, beeps and silences
+  come unchanged from the upstream Spanish core sounds, CC-BY-SA-3.0.
+
+Tlania is distributed with packages of Debian 13. Tlania is not Debian and is not
+endorsed by the Debian project.

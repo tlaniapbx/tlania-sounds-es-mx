@@ -1,0 +1,3 @@
+# get-orig.sh (.github/ci/prebuild) downloads the voice tarballs of the release
+curl
+ca-certificates

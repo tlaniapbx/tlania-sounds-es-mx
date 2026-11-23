@@ -1,0 +1,1 @@
+tests/deb_upgrade_test.sh  # needs systemd as PID 1 and root (install, upgrade from tlania-asterisk 24.0.0-6, purge); run in a tlania/base:deb13 container

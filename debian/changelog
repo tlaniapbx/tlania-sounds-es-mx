@@ -1,0 +1,20 @@
+tlania-sounds-es-mx (24.0.0+1.0.0-1) trixie; urgency=medium
+
+  * Initial release (FX-29): the es-MX voice prompts of Tania, the Tlania
+    VTuber mascot (APBX voice set 1.0.0), move out of the tlania-asterisk
+    source package into their own one, so that a new Asterisk revision no
+    longer uploads 82 MB of unchanged sounds again. Same binary packages as
+    tlania-asterisk 24.0.0-6: tlania-asterisk-sounds-core-es (598 prompts)
+    and tlania-asterisk-sounds-extra-es (1344 prompts), formats GSM, G.711
+    u-law, G.711 a-law and G.722, same Provides.
+  * Version 24.0.0+1.0.0: "24.0.0" is the Asterisk 24 prompt set the texts
+    follow, "1.0.0" the APBX voice set. It sorts above 24.0.0-6, the last
+    version built by tlania-asterisk, so apt upgrades those packages to this
+    source without an epoch; the file lists are the same, so the upgrade
+    replaces them file for file.
+  * Orig tarballs: the eight APBX tarballs (core and extra, one per format)
+    byte for byte, SHA-256 pinned in sources/tlania-sounds-es-mx.sha256 and
+    downloaded from release v1.0.0 of tlaniapbx/tlania-sounds-es-mx by
+    sources/get-orig.sh. The core GSM set is the main tarball.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 23:00:00 -0600
