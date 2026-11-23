@@ -1,3 +1,10 @@
+tlania-sounds-es-mx (24.0.0+1.0.0-2) trixie; urgency=medium
+
+  * Maintainer is the official project identity (FX-51); Homepage, Vcs and
+    Source fields point at github.com/tlaniapbx.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 23:30:00 -0600
+
 tlania-sounds-es-mx (24.0.0+1.0.0-1) trixie; urgency=medium
 
   * Initial release (FX-29): the es-MX voice prompts of Tania, the Tlania
