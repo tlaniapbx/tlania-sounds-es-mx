@@ -1,0 +1,2 @@
+# the sound packages Depend on tlania-asterisk, a 45-minute build this CI does not run
+tlania-asterisk  # empty stand-in: the packages only install files under /var/lib/asterisk/sounds/es

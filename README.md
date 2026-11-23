@@ -72,7 +72,8 @@ Después de `get-orig.sh` la compilación no usa la red.
   24.0.0-6 (sin conflictos de archivos, misma lista de archivos, `core show sound` en los cuatro
   formatos), eliminación y purga; como root en un sistema Debian 13 con systemd que se pueda
   descartar (por ejemplo un contenedor de `tlania/base:deb13`). La CI no la ejecuta
-  (`.github/ci/skip`).
+  (`.github/ci/skip`); para instalar los paquetes usa un `tlania-asterisk` vacío
+  (`.github/ci/standins`).
 - `tests/no_issabel_test.sh` y `tests/no_external_endpoints_test.sh`: las compuertas comunes de
   Tlania.
 
