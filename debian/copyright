@@ -30,9 +30,9 @@ Files: debian/*
 Copyright: 2026 Evert Daniel Romero Garrido
 Comment: Packaging of the Tlania distribution, based on Issabel (Issabel Foundation and
  contributors), itself derived from Elastix (PaloSanto Solutions S.A.).
-License: GPL-2
+License: GPL-2.0-only
 
-License: GPL-2
+License: GPL-2.0-only
  This program is free software; you can redistribute it and/or modify it under the
  terms of the GNU General Public License version 2 as published by the Free Software
  Foundation.
