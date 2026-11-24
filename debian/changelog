@@ -1,3 +1,11 @@
+tlania-sounds-es-mx (24.0.0+1.0.0-3) trixie; urgency=medium
+
+  * debian/copyright: the ElevenLabs attribution is final (FX-14): the
+    project account's paid plan grants commercial use and redistribution of
+    the generated audio.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
+
 tlania-sounds-es-mx (24.0.0+1.0.0-2) trixie; urgency=medium
 
   * Maintainer is the official project identity (FX-51); Homepage, Vcs and

@@ -70,8 +70,8 @@ Licencia
 
 Las locuciones se distribuyen bajo CC BY-SA 3.0, como los textos de Asterisk de los que se
 adaptan; los tonos, pitidos y silencios vienen sin cambios de las locuciones en español de
-Asterisk (Sangoma Technologies). La confirmación de que el plan de ElevenLabs permite
-redistribuir el audio generado sigue en revisión. El empaquetado de este repositorio se
+Asterisk (Sangoma Technologies). La cuenta del proyecto tiene un plan de pago de ElevenLabs
+cuyos términos permiten el uso comercial y la redistribución del audio generado. El empaquetado de este repositorio se
 distribuye bajo la GNU General Public License versión 2 (`LICENSE`). Detalle en
 `debian/copyright` y `NOTICE`.
 

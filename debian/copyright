@@ -14,8 +14,9 @@ Comment: es-MX voice prompts of Tania, the Tlania VTuber mascot: speech generate
  with ElevenLabs text to speech (model eleven_v4) from the project's own voice. The
  texts are a Spanish (Mexico) adaptation of the Asterisk prompt texts (CC-BY-SA-3.0,
  Sangoma Technologies), so the set is distributed under the same licence.
- TODO(T20.3): confirm that the ElevenLabs plan of the project account allows
- redistributing the generated audio; until then this attribution is provisional.
+ The project account holds a paid ElevenLabs plan whose terms grant commercial
+ use and redistribution of the generated audio (confirmed by the project owner,
+ 2026-11-23).
 License: CC-BY-SA-3.0
 
 Files: ascending-2tone.gsm beep.gsm beeperr.gsm confbridge-join.gsm
