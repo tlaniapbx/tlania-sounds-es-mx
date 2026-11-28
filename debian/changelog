@@ -4,14 +4,14 @@ tlania-sounds-es-mx (24.0.0+1.0.0-3) trixie; urgency=medium
     project account's paid plan grants commercial use and redistribution of
     the generated audio.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
 
 tlania-sounds-es-mx (24.0.0+1.0.0-2) trixie; urgency=medium
 
   * Maintainer is the official project identity (FX-51); Homepage, Vcs and
     Source fields point at github.com/tlaniapbx.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 23:30:00 -0600
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 23:30:00 -0600
 
 tlania-sounds-es-mx (24.0.0+1.0.0-1) trixie; urgency=medium
 
@@ -32,4 +32,4 @@ tlania-sounds-es-mx (24.0.0+1.0.0-1) trixie; urgency=medium
     downloaded from release v1.0.0 of tlaniapbx/tlania-sounds-es-mx by
     sources/get-orig.sh. The core GSM set is the main tarball.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 23:00:00 -0600
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 23:00:00 -0600

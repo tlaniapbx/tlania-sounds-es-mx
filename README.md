@@ -95,7 +95,7 @@ La voz de Tania fue generada con [ElevenLabs](https://elevenlabs.io) a partir de
 proyecto; los textos adaptan al español de México los mensajes originales de Asterisk.
 
 Tlania es desarrollada por **Evert Daniel Romero Garrido**
-([taniapbx@gmail.com](mailto:taniapbx@gmail.com)).
+([tlaniapbx@gmail.com](mailto:tlaniapbx@gmail.com)).
 
 Para agilizar su construcción, el proyecto se apoyó en **Claude Opus 5.5** a través de
 **Claude Code**, como asistente en: la actualización del código, la adaptación a la plataforma
