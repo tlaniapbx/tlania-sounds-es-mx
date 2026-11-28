@@ -1,0 +1,31 @@
+version = 1
+
+# Only files without an SPDX header or .license sidecar are matched
+# (precedence = "closest"). Evidence: COPYRIGHT.md, debian/copyright,
+# docs/legal/PROVENANCE.md. The git tree holds no audio (release assets are
+# CC-BY-SA-3.0, never GPL); GPL-2.0-only covers the packaging only.
+
+[[annotations]]
+path = [
+  ".github/**", ".gitignore", ".gitleaks.toml", "CONTRIBUTING.md", "COPYRIGHT.md",
+  "LICENSE", "NOTICE", "README.md", "SECURITY.md", "THIRD_PARTY.md",
+  "debian/**", "docs/legal/**", "sources/**", "tests/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido"
+SPDX-License-Identifier = "GPL-2.0-only"
+
+# COPYRIGHT.md: declared owner, license not determined.
+[[annotations]]
+path = "docs/images/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+
+# Defensive: any audio that ever lands in the tree is not GPL; provenance
+# (Sangoma CC-BY-SA-3.0 base, ElevenLabs TTS) is not settled (MED-03).
+[[annotations]]
+path = ["**/*.gsm", "**/*.ulaw", "**/*.alaw", "**/*.g722", "**/*.wav", "**/*.sln*"]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"

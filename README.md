@@ -72,8 +72,8 @@ Las locuciones se distribuyen bajo CC BY-SA 3.0, como los textos de Asterisk de 
 adaptan; los tonos, pitidos y silencios vienen sin cambios de las locuciones en español de
 Asterisk (Sangoma Technologies). La cuenta del proyecto tiene un plan de pago de ElevenLabs
 cuyos términos permiten el uso comercial y la redistribución del audio generado. El empaquetado de este repositorio se
-distribuye bajo la GNU General Public License versión 2 (`LICENSE`). Detalle en
-`debian/copyright` y `NOTICE`.
+distribuye bajo la GNU General Public License versión 2 (`LICENSE`); esa licencia no cubre el audio. Detalle en
+`debian/copyright`, `NOTICE` y `COPYRIGHT.md`.
 
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
