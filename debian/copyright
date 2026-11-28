@@ -10,6 +10,7 @@ Comment: Orig tarballs (unchanged bytes, SHA-256 in sources/tlania-sounds-es-mx.
 
 Files: *
 Copyright: 2026 Evert Daniel Romero Garrido (APBX voice project)
+ Sangoma Technologies Corporation (Digium, Inc.) (original Asterisk prompt texts)
 Comment: es-MX voice prompts of Tania, the Tlania VTuber mascot: speech generated
  with ElevenLabs text to speech (model eleven_v4) from the project's own voice. The
  texts are a Spanish (Mexico) adaptation of the Asterisk prompt texts (CC-BY-SA-3.0,
