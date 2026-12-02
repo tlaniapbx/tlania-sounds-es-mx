@@ -1,27 +1,31 @@
 tlania-sounds-es-mx
-Copyright (C) 2026 Evert Daniel Romero Garrido (packaging for the Tlania distribution)
+Copyright (C) 2026 Evert Daniel Romero Garrido (empaquetado para la distribución Tlania)
 
-This repository contains the Debian packaging of the Spanish (Mexico) voice prompts of
-Tania, the Tlania VTuber mascot, for Asterisk 24 (APBX voice set 1.0.0), for Tlania
-(Debian 13), a PBX distribution derived from Issabel (Copyright (C) Issabel Foundation and
-contributors), which is derived from Elastix (Copyright (C) PaloSanto Solutions S.A.).
+Este repositorio contiene el empaquetado de Debian de los mensajes de voz en español (México) de
+Tania, la mascota VTuber de Tlania, para Asterisk 24 (conjunto de voces APBX 1.0.0), para Tlania
+(Debian 13), una distribución de PBX derivada de Issabel (Copyright (C) Issabel Foundation and
+contributors), que a su vez deriva de Elastix (Copyright (C) PaloSanto Solutions S.A.).
 
-Packaged content (not stored in this repository; release assets of this repository,
-verified by SHA-256 and kept as the orig tarballs of the Debian source package):
-- APBX voice set 1.0.0, core and extra, GSM, G.711 u-law, G.711 a-law and G.722:
-  speech generated with ElevenLabs from the project's own voice; texts adapted from the
-  Asterisk prompt texts (Sangoma Technologies), CC-BY-SA-3.0. Tones, beeps and silences
-  come unchanged from the upstream Spanish core sounds, CC-BY-SA-3.0.
+Contenido empaquetado (no se almacena en este repositorio; son recursos de la publicación de este
+repositorio, se verifican con SHA-256 y se conservan como los tarballs originales (orig) del
+paquete fuente de Debian):
+- Conjunto de voces APBX 1.0.0, básico y extra, GSM, G.711 u-law, G.711 a-law y G.722:
+  voz generada con ElevenLabs a partir de la voz propia del proyecto; textos adaptados de los
+  textos de los mensajes de Asterisk (Sangoma Technologies), CC-BY-SA-3.0. Los tonos, pitidos y
+  silencios provienen sin cambios de los sonidos básicos en español del proyecto original,
+  CC-BY-SA-3.0.
 
 Tlania is distributed with packages of Debian 13. Tlania is not Debian and is not
 endorsed by the Debian project.
 
-Acknowledgements
+Agradecimientos
 - Issabel Foundation and contributors (Issabel), PaloSanto Solutions S.A. (Elastix), FreePBX
-  (the FreePBX 2.x lineage of issabelPBX), the Asterisk project and Sangoma Technologies
-  Corporation (Digium, Inc.) for the Asterisk prompt texts, and ElevenLabs for the speech
-  generation service.
-- Licenses: the audio is CC-BY-SA-3.0 and is never GPL; the GPL-2.0-only LICENSE covers the
-  packaging of this repository only. See COPYRIGHT.md, THIRD_PARTY.md and debian/copyright.
+  (el linaje FreePBX 2.x de issabelPBX), el proyecto Asterisk y Sangoma Technologies
+  Corporation (Digium, Inc.) por los textos de los mensajes de Asterisk, y ElevenLabs por el
+  servicio de generación de voz.
+- Licencias: el audio es CC-BY-SA-3.0 y nunca GPL; el LICENSE GPL-2.0-only cubre solo el
+  empaquetado de este repositorio. Véanse COPYRIGHT.md, THIRD_PARTY.md y debian/copyright.
 
-Tlania PBX is an independent open source project based on Issabel 5. It is not affiliated with, sponsored by or endorsed by Issabel Foundation, PaloSanto Solutions, FreePBX, Sangoma, Debian or the other upstream projects.
+Tlania PBX es un proyecto independiente de código abierto basado en Issabel 5. No está afiliado
+a Issabel Foundation, PaloSanto Solutions, FreePBX, Sangoma, Debian ni a los demás proyectos de
+origen, ni es patrocinado o respaldado por ellos.
