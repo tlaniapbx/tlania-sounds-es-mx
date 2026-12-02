@@ -1,4 +1,4 @@
-# Copyright - tlania-sounds-es-mx
+# Copyright
 
 Este documento no constituye asesoría legal ni una certificación de cumplimiento legal. Los datos
 provienen de `debian/copyright`, de `NOTICE` y de `README.md`; los valores desconocidos se escriben
