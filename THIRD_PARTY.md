@@ -1,11 +1,11 @@
-# Third-party components
+# Componentes de terceros
 
-This repository tracks packaging only; the audio is in release assets. No third-party code is vendored.
+Este repositorio rastrea solo el empaquetado; el audio está en los recursos de la publicación. No se incluye código de terceros.
 
-| Component | License | Holder | Notes |
+| Componente | Licencia | Titular | Notas |
 |---|---|---|---|
-| Asterisk prompt texts (adapted) | CC-BY-SA-3.0 | Sangoma Technologies Corporation (Digium, Inc.) | the Spanish texts are an adaptation; attribution and ShareAlike apply |
-| Tones, beeps, silences (`beep`, `silence/*`, `touchtone*`, ...) | CC-BY-SA-3.0 | Sangoma Technologies Corporation (Digium, Inc.) | copied unchanged from the upstream Spanish core sounds |
-| ElevenLabs text to speech (model eleven_v4) | service terms, NOASSERTION | ElevenLabs | terms evidence is the owner's confirmation of 2026-11-23; no snapshot stored |
+| Textos de los mensajes de Asterisk (adaptados) | CC-BY-SA-3.0 | Sangoma Technologies Corporation (Digium, Inc.) | los textos en español son una adaptación; se aplican la atribución y CompartirIgual (ShareAlike) |
+| Tonos, pitidos y silencios (`beep`, `silence/*`, `touchtone*`, ...) | CC-BY-SA-3.0 | Sangoma Technologies Corporation (Digium, Inc.) | copiados sin cambios de los sonidos básicos en español del proyecto original |
+| Síntesis de voz de ElevenLabs (modelo eleven_v4) | términos del servicio, NOASSERTION | ElevenLabs | la evidencia de los términos es la confirmación del propietario del 2026-11-23; no se almacena ninguna copia |
 
-The audio is data and never receives a GPL license; the GPL-2.0-only `LICENSE` covers the packaging only.
+El audio es dato y nunca recibe una licencia GPL; el `LICENSE` GPL-2.0-only cubre solo el empaquetado.
