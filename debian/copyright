@@ -2,21 +2,21 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: APBX voice set (es-MX voice prompts of Tania)
 Upstream-Contact: Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 Source: https://github.com/tlaniapbx/tlania-sounds-es-mx/releases/tag/v1.0.0
-Comment: Orig tarballs (unchanged bytes, SHA-256 in sources/tlania-sounds-es-mx.sha256 of
- the packaging repository): apbx-core-sounds-es-<F>-current.tar.gz and
- apbx-extra-sounds-es-<F>-current.tar.gz for <F> = gsm, ulaw, alaw, g722, the release
- assets of the APBX voice project (voice set 1.0.0). The core GSM set is the main tarball
- (top of the source tree); the others are the components "core-<F>" and "extra-<F>".
+Comment: Tarballs orig (bytes sin cambios, SHA-256 en sources/tlania-sounds-es-mx.sha256 del
+ repositorio de empaquetado): apbx-core-sounds-es-<F>-current.tar.gz y
+ apbx-extra-sounds-es-<F>-current.tar.gz para <F> = gsm, ulaw, alaw, g722, los archivos
+ de lanzamiento del proyecto de voz APBX (conjunto de voz 1.0.0). El conjunto core en GSM es el tarball principal
+ (raíz del árbol de código fuente); los demás son los componentes "core-<F>" y "extra-<F>".
 
 Files: *
 Copyright: 2026 Evert Daniel Romero Garrido (APBX voice project)
  Sangoma Technologies Corporation (Digium, Inc.) (original Asterisk prompt texts)
-Comment: es-MX voice prompts of Tania, the Tlania VTuber mascot: speech generated
- with ElevenLabs text to speech (model eleven_v4) from the project's own voice. The
- texts are a Spanish (Mexico) adaptation of the Asterisk prompt texts (CC-BY-SA-3.0,
- Sangoma Technologies), so the set is distributed under the same licence.
- The project account holds a paid ElevenLabs plan whose terms grant commercial
- use and redistribution of the generated audio (confirmed by the project owner,
+Comment: Mensajes de voz es-MX de Tania, la mascota VTuber de Tlania: voz generada
+ con síntesis de voz de ElevenLabs (modelo eleven_v4) a partir de la voz propia del proyecto. Los
+ textos son una adaptación al español (México) de los textos de los mensajes de Asterisk (CC-BY-SA-3.0,
+ Sangoma Technologies), por lo que el conjunto se distribuye bajo la misma licencia.
+ La cuenta del proyecto tiene un plan de pago de ElevenLabs cuyos términos otorgan el uso
+ comercial y la redistribución del audio generado (confirmado por el titular del proyecto,
  2026-11-23).
 License: CC-BY-SA-3.0
 
@@ -24,14 +24,14 @@ Files: ascending-2tone.gsm beep.gsm beeperr.gsm confbridge-join.gsm
  confbridge-leave.gsm descending-2tone.gsm silence/* tt-monkeys.gsm
  extra-gsm/lots-o-monkeys.gsm extra-gsm/touchtone*
 Copyright: Sangoma Technologies Corporation (Digium, Inc.)
-Comment: Tones, beeps and silences without speech, copied unchanged by APBX from the
- upstream Spanish core sounds (asterisk-core-sounds-es-gsm).
+Comment: Tonos, pitidos y silencios sin voz, copiados sin cambios por APBX de los
+ sonidos básicos en español originales (asterisk-core-sounds-es-gsm).
 License: CC-BY-SA-3.0
 
 Files: debian/*
 Copyright: 2026 Evert Daniel Romero Garrido
-Comment: Packaging of the Tlania distribution, based on Issabel (Issabel Foundation and
- contributors), itself derived from Elastix (PaloSanto Solutions S.A.).
+Comment: Empaquetado de la distribución Tlania, basada en Issabel (Issabel Foundation y
+ colaboradores), a su vez derivada de Elastix (PaloSanto Solutions S.A.).
 License: GPL-2.0-only
 
 License: GPL-2.0-only

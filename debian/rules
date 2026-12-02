@@ -1,11 +1,11 @@
 #!/usr/bin/make -f
-# tlania-sounds-es-mx: the es-MX voice prompts of Tania (APBX voice set) for Asterisk 24.
-# Format 3.0 (quilt), D41: the orig tarballs are the eight APBX tarballs, byte for byte
-# (sources/get-orig.sh). The core set in GSM is the main tarball, unpacked at the top of the
-# source tree; the other seven are the components core-<F> and extra-<F>. Runs without network.
+# tlania-sounds-es-mx: los mensajes de voz es-MX de Tania (conjunto de voz APBX) para Asterisk 24.
+# Formato 3.0 (quilt): los tarballs orig son los ocho tarballs de APBX, byte por byte
+# (sources/get-orig.sh). El conjunto core en GSM es el tarball principal, desempaquetado en la raíz del
+# árbol de código fuente; los otros siete son los componentes core-<F> y extra-<F>. Se ejecuta sin red.
 
 SOUNDS := /var/lib/asterisk/sounds/es
-# formats packaged (APBX also publishes wav and sln16, left out)
+# formatos empaquetados (APBX también publica wav y sln16, que se omiten)
 FORMATS := gsm ulaw alaw g722
 COMPONENTS := $(addprefix core-,$(filter-out gsm,$(FORMATS))) $(addprefix extra-,$(FORMATS))
 CORE := debian/tlania-asterisk-sounds-core-es$(SOUNDS)
@@ -17,7 +17,7 @@ EXTRA := debian/tlania-asterisk-sounds-extra-es$(SOUNDS)
 override_dh_install:
 	@test -f vm-intro.gsm || { echo "no core GSM prompts at the top of the tree: build the tree with sources/get-orig.sh" >&2; exit 1; }
 	install -d $(CORE) $(EXTRA)
-	# core: the main tarball (every top-level entry but debian/ and the components) plus core-<F>
+	# core: el tarball principal (toda entrada de nivel superior salvo debian/ y los componentes) más core-<F>
 	for e in *; do \
 	    case " debian $(COMPONENTS) " in *" $$e "*) ;; *) cp -a "$$e" $(CORE)/ ;; esac; \
 	done
@@ -26,6 +26,6 @@ override_dh_install:
 	for x in $(FORMATS); do \
 	    test -f $(CORE)/vm-intro.$$x && test -f $(EXTRA)/1-yes-2-no.$$x || { echo "missing $$x prompts" >&2; exit 1; }; \
 	done
-	# the tarballs ship the prompts 0644 already; normalise in case one changes
+	# los tarballs ya entregan los mensajes con modo 0644; se normaliza por si alguno cambia
 	find debian/tlania-asterisk-sounds-core-es debian/tlania-asterisk-sounds-extra-es \
 	    -type f -exec chmod 0644 {} + -o -type d -exec chmod 0755 {} +

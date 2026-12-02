@@ -1,11 +1,11 @@
 #!/bin/bash
-# Metadata and content of the built tlania-sounds-es-mx .deb packages (FX-29): the Spanish
-# (Mexico) voice of Tania, core and extra sets in four formats, with the names, Provides and
-# upgrade relations of the packages tlania-asterisk built up to 24.0.0-6.
-# Reads only the built packages (dpkg-deb -f, -c); no debian/ parsing.
+# Metadatos y contenido de los paquetes .deb construidos de tlania-sounds-es-mx: la voz en español
+# (México) de Tania, conjuntos core y extra en cuatro formatos, con los nombres, Provides y
+# relaciones de actualización de los paquetes que tlania-asterisk construyó hasta 24.0.0-6.
+# Lee solo los paquetes construidos (dpkg-deb -f, -c); no analiza debian/.
 #
-# Usage: TLANIA_DEB_DIR=<dir with the .deb files> tests/deb_metadata_test.sh
-#        (or the directory as first argument). Fails, never skips, without packages.
+# Uso: TLANIA_DEB_DIR=<directorio con los archivos .deb> tests/deb_metadata_test.sh
+#        (o el directorio como primer argumento). Falla, nunca omite, si no hay paquetes.
 set -uo pipefail
 dir=${1:-${TLANIA_DEB_DIR:-}}
 [ -n "$dir" ] && [ -d "$dir" ] || { echo "FAIL: TLANIA_DEB_DIR is not set or not a directory"; exit 1; }
@@ -24,7 +24,7 @@ paths() { [ -f "$tmp/$1.paths" ] || dpkg-deb -c "$(deb_of "$1")" | awk '{print s
 version=$(field $core Version)
 echo "tlania-sounds-es-mx $version"
 
-# versions: one source, above the last version built by tlania-asterisk (upgrade without epoch)
+# versiones: un solo origen, por encima de la última versión construida por tlania-asterisk (actualización sin epoch)
 [ "$(field $extra Version)" = "$version" ] && ok "core-es and extra-es share version $version" || bad "versions differ: $version / $(field $extra Version)"
 for p in $core $extra; do
     [ "$(field $p Source | cut -d' ' -f1)" = tlania-sounds-es-mx ] && ok "$p Source tlania-sounds-es-mx" || bad "$p Source: $(field $p Source)"
@@ -34,7 +34,7 @@ for p in $core $extra; do
     grep -qE '(^|, )tlania-asterisk( |,|$)' <<<"$(field $p Depends)" && ok "$p Depends tlania-asterisk" || bad "$p Depends: $(field $p Depends)"
 done
 
-# content: the voice of Tania, core and extra, four formats each
+# contenido: la voz de Tania, core y extra, cuatro formatos cada uno
 for x in gsm ulaw alaw g722; do
     for f in vm-intro hello-world digits/1 vm-login; do
         grep -qxF "/var/lib/asterisk/sounds/es/$f.$x" "$(paths $core)" && ok "core-es ships es/$f.$x" || bad "core-es lacks es/$f.$x"
@@ -43,14 +43,14 @@ for x in gsm ulaw alaw g722; do
         grep -qxF "/var/lib/asterisk/sounds/es/$f.$x" "$(paths $extra)" && ok "extra-es ships es/$f.$x" || bad "extra-es lacks es/$f.$x"
     done
 done
-# whole sets: 598 core and 1344 extra prompts in GSM (tones and silences have no other format)
+# conjuntos completos: 598 mensajes core y 1344 extra en GSM (los tonos y silencios no tienen otro formato)
 n=$(grep -c '^/var/lib/asterisk/sounds/es/.*\.gsm$' "$(paths $core)")
 [ "$n" = 598 ] && ok "core-es: 598 GSM prompts" || bad "core-es: $n GSM prompts"
 n=$(grep -c '^/var/lib/asterisk/sounds/es/.*\.gsm$' "$(paths $extra)")
 [ "$n" = 1344 ] && ok "extra-es: 1344 GSM prompts" || bad "extra-es: $n GSM prompts"
 grep -qE '\.(wav|sln16)$' <<<"$(cat "$(paths $core)" "$(paths $extra)")" \
     && bad "Spanish sets ship wav or sln16 (left out)" || ok "Spanish sets ship no wav/sln16"
-# nothing outside the sounds directory and the docs (no packaging files leaked into the payload)
+# nada fuera del directorio de sonidos y la documentación (ningún archivo de empaquetado se coló en el contenido)
 stray=$(cat "$(paths $core)" "$(paths $extra)" | grep -vE '^/(var(/lib(/asterisk(/sounds(/es(/.*)?)?)?)?)?|usr(/share(/doc(/.*)?)?)?)?/?$')
 [ -z "$stray" ] && ok "payload only under /var/lib/asterisk/sounds/es and /usr/share/doc" || bad "stray paths: $(head -3 <<<"$stray" | xargs)"
 grep -qE '/sounds/es/(debian|core-|extra-|sources|tests|README)' "$(paths $core)" \
@@ -63,7 +63,7 @@ for p in $core $extra; do
     grep -qxF "/usr/share/doc/$p/copyright" "$(paths $p)" && ok "$p ships its copyright" || bad "$p lacks copyright"
 done
 
-# relations: Debian names, the extra set recommended, the pre-Tania core-es replaced
+# relaciones: nombres de Debian, el conjunto extra recomendado, el core-es anterior a Tania reemplazado
 desc=$(field $core Description; field $extra Description)
 [ "$(grep -c 'voice of Tania' <<<"$desc")" -ge 2 ] && ok "descriptions name the voice of Tania" || bad "descriptions: $desc"
 provides() { field "$1" Provides | tr -d ' ' | tr ',' '\n'; }
