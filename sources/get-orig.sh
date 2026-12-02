@@ -1,27 +1,27 @@
 #!/bin/sh
-# Prepares the Debian source tree of tlania-sounds-es-mx (format 3.0 (quilt), decision D41):
-# the eight voice tarballs named in sources/tlania-sounds-es-mx.sha256 become the orig
-# tarballs, byte for byte, after their SHA-256 is checked.
+# Prepara el árbol de código fuente de Debian de tlania-sounds-es-mx (formato 3.0 (quilt)):
+# los ocho tarballs de voz nombrados en sources/tlania-sounds-es-mx.sha256 se convierten en los tarballs
+# orig, byte por byte, después de verificar su SHA-256.
 #
 #   sources/get-orig.sh OUTDIR [CACHEDIR]
 #
-# For every line of sources/tlania-sounds-es-mx.sha256 the tarball is taken from CACHEDIR
-# (default OUTDIR/upstream), from TLANIA_SOUNDS_DIR, or downloaded there from release
-# v1.0.0 of github.com/tlaniapbx/tlania-sounds-es-mx; then `sha256sum --check --strict` runs
-# on all of them and any mismatch stops the script before anything else is written. Then:
-#   OUTDIR/tlania-sounds-es-mx_<V>.orig.tar.gz              core set, GSM (main tarball)
-#   OUTDIR/tlania-sounds-es-mx_<V>.orig-core-<F>.tar.gz     core set, format <F> (ulaw, alaw, g722)
-#   OUTDIR/tlania-sounds-es-mx_<V>.orig-extra-<F>.tar.gz    extra set, format <F> (gsm, ulaw, alaw, g722)
-#   OUTDIR/tlania-sounds-es-mx-<V>/                         the unpacked tree plus debian/
-# <V> is the upstream part of the version in debian/changelog. The tree is laid out as
-# dpkg-source -x lays it out. After this step the build needs no network:
+# Para cada línea de sources/tlania-sounds-es-mx.sha256 el tarball se toma de CACHEDIR
+# (por omisión OUTDIR/upstream), de TLANIA_SOUNDS_DIR, o se descarga allí desde el lanzamiento
+# v1.0.0 de github.com/tlaniapbx/tlania-sounds-es-mx; después se ejecuta `sha256sum --check --strict`
+# sobre todos ellos y cualquier discrepancia detiene el script antes de escribir nada más. Después:
+#   OUTDIR/tlania-sounds-es-mx_<V>.orig.tar.gz              conjunto core, GSM (tarball principal)
+#   OUTDIR/tlania-sounds-es-mx_<V>.orig-core-<F>.tar.gz     conjunto core, formato <F> (ulaw, alaw, g722)
+#   OUTDIR/tlania-sounds-es-mx_<V>.orig-extra-<F>.tar.gz    conjunto extra, formato <F> (gsm, ulaw, alaw, g722)
+#   OUTDIR/tlania-sounds-es-mx-<V>/                         el árbol desempaquetado más debian/
+# <V> es la parte upstream de la versión en debian/changelog. El árbol se organiza como lo
+# organiza dpkg-source -x. Después de este paso la construcción no necesita red:
 #   cd OUTDIR/tlania-sounds-es-mx-<V> && dpkg-buildpackage -us -uc
 #
-# The release is private: a download needs a GitHub token with read access to the
-# repository in TLANIA_SOUNDS_TOKEN (sent only to api.github.com, from a header file, never
-# on a command line). Without one, put the tarballs in CACHEDIR or point TLANIA_SOUNDS_DIR
-# at a directory that holds them (e.g. the dist/ directory of an APBX checkout), from where
-# they are copied into CACHEDIR. The SHA-256 check applies whatever the origin.
+# El lanzamiento es privado: una descarga necesita un token de GitHub con acceso de lectura al
+# repositorio en TLANIA_SOUNDS_TOKEN (se envía solo a api.github.com, desde un archivo de encabezados, nunca
+# en la línea de comandos). Sin él, coloque los tarballs en CACHEDIR o apunte TLANIA_SOUNDS_DIR
+# a un directorio que los contenga (p. ej. el directorio dist/ de una copia de trabajo de APBX), desde donde
+# se copian a CACHEDIR. La verificación SHA-256 se aplica sin importar el origen.
 set -eu
 
 REPO=tlaniapbx/tlania-sounds-es-mx
@@ -42,8 +42,8 @@ upstream=${version%-*}
 upstream=${upstream#*:}
 src=tlania-sounds-es-mx_$upstream
 
-# Debian name of each tarball: the core GSM set is the main tarball, the rest are components
-# (runs in the caller's shell: it must not set the loop variable f)
+# Nombre en Debian de cada tarball: el conjunto core GSM es el tarball principal y el resto son componentes
+# (se ejecuta en el shell del llamador: no debe establecer la variable de bucle f)
 orig_of() {
     case $1 in
         apbx-core-sounds-es-gsm-current.tar.gz) echo "$src.orig.tar.gz" ;;
@@ -55,13 +55,13 @@ orig_of() {
     esac
 }
 
-# download the release asset $1 to $2
+# descarga el recurso del lanzamiento $1 en $2
 fetch() {
     if [ -z "${TLANIA_SOUNDS_TOKEN:-}" ]; then
         echo "get-orig: $1 is not in $cache: set TLANIA_SOUNDS_TOKEN (private release of $REPO) or TLANIA_SOUNDS_DIR" >&2
         return 1
     fi
-    # the token goes in a header file, never on a command line (ps)
+    # el token va en un archivo de encabezados, nunca en la línea de comandos (ps)
     hdr=$(mktemp)
     (umask 077; printf 'Authorization: Bearer %s\n' "$TLANIA_SOUNDS_TOKEN" > "$hdr")
     api=https://api.github.com/repos/$REPO/releases/tags/$RELEASE
@@ -99,8 +99,8 @@ for f in $files; do
     cp -p "$cache/$f" "$out/$(orig_of "$f")"
 done
 
-# Unpack like dpkg-source: the APBX tarballs have no top directory, so each one is unpacked
-# as it is (the main one at the top of the tree, a component in its own directory).
+# Se desempaqueta como dpkg-source: los tarballs de APBX no tienen directorio superior, por lo que cada uno se desempaqueta
+# tal cual (el principal en la raíz del árbol, un componente en su propio directorio).
 tree=$out/tlania-sounds-es-mx-$upstream
 rm -rf "$tree"
 mkdir -p "$tree"
