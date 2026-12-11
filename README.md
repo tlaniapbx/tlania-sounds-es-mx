@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/tlania-logo.webp" alt="Logotipo oficial de Tlania: Tania junto al emblema de la T, la pirámide y la serpiente emplumada" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-horizontal-fondo-oscuro-640.png">
+    <img src="docs/images/logo-horizontal-640.png" alt="Logotipo de Tlania PBX: emblema de la T con greca y el nombre TLANIA PBX" width="420">
+  </picture>
 </p>
 
 <h1 align="center">La voz de Tania</h1>
@@ -16,7 +19,7 @@
 > comentarios y reportes de errores son bienvenidos.
 
 <p align="center">
-  <img src="docs/images/cenefa-greca-escalonada-01.webp" alt="" width="820">
+  <img src="docs/images/greca_escalonada_piramide.png" alt="" width="820">
 </p>
 
 ## ¿Qué es?
@@ -66,6 +69,18 @@ instalador y su manual ([tlania-distro](https://github.com/tlaniapbx/tlania-dist
 
 **Para desarrolladores:** la guía para contribuir está en [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Sobre este repositorio
+
+Este repositorio contiene el empaquetado de las locuciones, no los audios: `sources/` trae
+`get-orig.sh` y la lista de sumas de verificación con las que se arma el árbol de fuentes a
+partir de los archivos de audio, y `debian/` define el empaquetado. Produce dos paquetes
+Debian, `tlania-asterisk-sounds-core-es` (juego básico) y `tlania-asterisk-sounds-extra-es`
+(juego adicional), ambos de arquitectura `all` y dependientes de `tlania-asterisk`. Las
+pruebas están en `tests/` (scripts bash que revisan los `.deb` construidos) y la integración
+continua las ejecuta con `.github/ci/deb13.sh` sobre Debian 13; los pasos para correrlas en su
+equipo están en [CONTRIBUTING.md](CONTRIBUTING.md). Para reportar un problema, abra un caso en
+los [Issues](https://github.com/tlaniapbx/tlania-sounds-es-mx/issues) del repositorio.
+
 ## Licencia
 
 Las locuciones se distribuyen bajo CC BY-SA 3.0, como los textos de Asterisk de los que se
@@ -94,8 +109,3 @@ proyecto; los textos adaptan al español de México los mensajes originales de A
 
 Tlania es desarrollada por **Evert Daniel Romero Garrido**
 ([tlaniapbx@gmail.com](mailto:tlaniapbx@gmail.com)).
-
-Para agilizar su construcción, el proyecto se apoyó en **Claude Opus 5.5** a través de
-**Claude Code**, como asistente en: la actualización del código, la adaptación a la plataforma
-actual, el empaquetado, las pruebas automáticas, la revisión de seguridad, el instalador, la
-migración desde Issabel 5 y la documentación.

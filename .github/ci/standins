@@ -1,2 +1,2 @@
-# the sound packages Depend on tlania-asterisk, a 45-minute build this CI does not run
-tlania-asterisk  # empty stand-in: the packages only install files under /var/lib/asterisk/sounds/es
+# los paquetes de sonidos dependen de tlania-asterisk, cuya construcción tarda unos 45 minutos y esta CI no la ejecuta
+tlania-asterisk  # paquete vacío de sustitución: estos paquetes solo instalan archivos en /var/lib/asterisk/sounds/es

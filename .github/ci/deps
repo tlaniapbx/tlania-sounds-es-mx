@@ -1,3 +1,3 @@
-# get-orig.sh (.github/ci/prebuild) downloads the voice tarballs of the release
+# get-orig.sh (.github/ci/prebuild) descarga los archivos de voz de la publicación
 curl
 ca-certificates

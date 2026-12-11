@@ -17,7 +17,7 @@ archivos originales, nunca para código de origen externo (*upstream*).
 | Empaquetado de Debian (`debian/*`), CI, pruebas, manifiestos de fuentes, documentos | este repositorio | 2026 Evert Daniel Romero Garrido | GPL-2.0-only (el `LICENSE` de la raíz cubre solo este empaquetado) | Original de Tlania |
 | Mensajes de voz es-MX (conjunto de voces APBX 1.0.0, básico y extra, gsm/ulaw/alaw/g722) | recursos de la publicación, no se almacenan en git | 2026 Evert Daniel Romero Garrido (proyecto de voces APBX); Sangoma Technologies Corporation (Digium, Inc.) por los textos originales de los mensajes | CC-BY-SA-3.0 (nunca GPL) | voz generada con síntesis de voz de ElevenLabs; textos adaptados de los mensajes de Asterisk |
 | Tonos, pitidos y silencios | recursos de la publicación | Sangoma Technologies Corporation (Digium, Inc.) | CC-BY-SA-3.0 | copiados sin cambios de los sonidos básicos en español del proyecto original |
-| `docs/images/*.webp` | este repositorio | Evert Daniel Romero Garrido (titular declarado) | no determinada (`LicenseRef-Tlania-Unresolved`) | NOASSERTION |
+| `docs/images/*.png` | este repositorio | Evert Daniel Romero Garrido (titular declarado) | no determinada (`LicenseRef-Tlania-Unresolved`) | NOASSERTION |
 
 ## Original y trabajo de Tlania
 
