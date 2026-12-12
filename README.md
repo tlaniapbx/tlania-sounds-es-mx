@@ -10,7 +10,7 @@
 <p align="center">
   <strong>Los mensajes de voz de Tlania, en español de México.</strong><br>
   Parte de <strong>Tlania</strong> · Software libre<br>
-  <strong>Versión 0.1.0-beta.1 (beta)</strong>
+  <strong>Versión 0.1.0-beta.2 (beta)</strong>
 </p>
 
 > **Versión beta.** Tlania funciona de punta a punta y las funciones de la versión 0.1.0 ya están
